@@ -300,7 +300,14 @@ class _InventoryScreenState extends State<InventoryScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(nombre, style: AppText.subtitulo),
+                                Text(
+                                  nombre,
+                                  style: const TextStyle(
+                                    color: AppColors.dorado,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14,
+                                  ),
+                                ),
                                 const SizedBox(height: 4),
                                 Text(
                                   obtenerEstado(stock),
@@ -309,7 +316,6 @@ class _InventoryScreenState extends State<InventoryScreen> {
                               ],
                             ),
                           ),
-
                           // ==============================
                           // BOTONES
                           // ==============================
