@@ -85,9 +85,14 @@ class ApiService {
   }
 
   static Future<void> restarStock(String id) async {
-    final response = await http.patch(
-      Uri.parse("$baseUrl/inventario/$id/restar"),
-    );
+    final url = "$baseUrl/inventario/$id/restar";
+
+    print("URL RESTAR: $url");
+
+    final response = await http.patch(Uri.parse(url));
+
+    print("STATUS RESTAR: ${response.statusCode}");
+    print("RESPUESTA RESTAR: ${response.body}");
 
     if (response.statusCode != 200) {
       throw Exception("Error al restar stock");
