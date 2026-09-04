@@ -99,6 +99,21 @@ class ApiService {
     }
   }
 
+  static Future<void> sumarStock(String id) async {
+    final url = "$baseUrl/inventario/$id/sumar";
+
+    print("URL SUMAR: $url");
+
+    final response = await http.patch(Uri.parse(url));
+
+    print("STATUS SUMAR: ${response.statusCode}");
+    print("RESPUESTA SUMAR: ${response.body}");
+
+    if (response.statusCode != 200) {
+      throw Exception("Error al sumar stock");
+    }
+  }
+
   static Future<void> registrarVenta({
     required List<String> productos,
     required String metodoPago,
