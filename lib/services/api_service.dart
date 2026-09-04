@@ -2,69 +2,65 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class ApiService {
-  static const String baseUrl =
-    "https://la-santa-club-api.onrender.com/api";
-
+  static const String baseUrl = "https://la-santa-club-api.onrender.com/api";
 
   static Future<void> cerrarCaja() async {
-  final response = await http.post(Uri.parse("$baseUrl/caja/cerrar"));
+    final response = await http.post(Uri.parse("$baseUrl/caja/cerrar"));
 
-  if (response.statusCode != 200) {
-    throw Exception("Error al cerrar caja");
+    if (response.statusCode != 200) {
+      throw Exception("Error al cerrar caja");
+    }
   }
-}
 
-static Future<List<dynamic>> obtenerCierresCaja() async {
-  final response = await http.get(Uri.parse("$baseUrl/caja/cierres"));
+  static Future<List<dynamic>> obtenerCierresCaja() async {
+    final response = await http.get(Uri.parse("$baseUrl/caja/cierres"));
 
-  if (response.statusCode == 200) {
-    return jsonDecode(response.body);
-  } else {
-    throw Exception("Error al obtener cierres");
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body);
+    } else {
+      throw Exception("Error al obtener cierres");
+    }
   }
-}
 
   static Future<void> registrarVentasManuales(String texto) async {
-  final response = await http.post(
-    Uri.parse("$baseUrl/ventas/manuales"),
-    headers: {"Content-Type": "application/json"},
-    body: jsonEncode({"texto": texto}),
-  );
+    final response = await http.post(
+      Uri.parse("$baseUrl/ventas/manuales"),
+      headers: {"Content-Type": "application/json"},
+      body: jsonEncode({"texto": texto}),
+    );
 
-  if (response.statusCode != 200) {
-    throw Exception("Error al registrar ventas manuales");
+    if (response.statusCode != 200) {
+      throw Exception("Error al registrar ventas manuales");
+    }
   }
-}
 
   static Future<Map<String, dynamic>> obtenerCaja() async {
-  final response = await http.get(Uri.parse("$baseUrl/caja"));
+    final response = await http.get(Uri.parse("$baseUrl/caja"));
 
-  if (response.statusCode == 200) {
-    return jsonDecode(response.body);
-  } else {
-    throw Exception("Error al obtener caja");
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body);
+    } else {
+      throw Exception("Error al obtener caja");
+    }
   }
-}
 
   static Future<List<dynamic>> obtenerVentas() async {
-  final response = await http.get(Uri.parse("$baseUrl/ventas"));
+    final response = await http.get(Uri.parse("$baseUrl/ventas"));
 
-  if (response.statusCode == 200) {
-    return jsonDecode(response.body);
-  } else {
-    throw Exception("Error al obtener historial");
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body);
+    } else {
+      throw Exception("Error al obtener historial");
+    }
   }
-}
 
   static Future<void> eliminarProducto(String id) async {
-  final response = await http.delete(
-    Uri.parse("$baseUrl/inventario/$id"),
-  );
+    final response = await http.delete(Uri.parse("$baseUrl/inventario/$id"));
 
-  if (response.statusCode != 200) {
-    throw Exception("Error al eliminar producto");
+    if (response.statusCode != 200) {
+      throw Exception("Error al eliminar producto");
+    }
   }
-}
 
   static Future<List<dynamic>> obtenerInventario() async {
     final response = await http.get(Uri.parse("$baseUrl/inventario"));
@@ -88,23 +84,33 @@ static Future<List<dynamic>> obtenerCierresCaja() async {
     }
   }
 
-  static Future<void> registrarVenta({
-  required List<String> productos,
-  required String metodoPago,
-  required int precio,
-}) async {
-  final response = await http.post(
-    Uri.parse("$baseUrl/ventas"),
-    headers: {"Content-Type": "application/json"},
-    body: jsonEncode({
-      "productos": productos.map((p) => {"nombre": p}).toList(),
-      "metodoPago": metodoPago,
-      "precio": precio,
-    }),
-  );
+  static Future<void> restarStock(String id) async {
+    final response = await http.patch(
+      Uri.parse("$baseUrl/inventario/$id/restar"),
+    );
 
-  if (response.statusCode != 200) {
-    throw Exception("Error al registrar venta");
+    if (response.statusCode != 200) {
+      throw Exception("Error al restar stock");
+    }
   }
-}
+
+  static Future<void> registrarVenta({
+    required List<String> productos,
+    required String metodoPago,
+    required int precio,
+  }) async {
+    final response = await http.post(
+      Uri.parse("$baseUrl/ventas"),
+      headers: {"Content-Type": "application/json"},
+      body: jsonEncode({
+        "productos": productos.map((p) => {"nombre": p}).toList(),
+        "metodoPago": metodoPago,
+        "precio": precio,
+      }),
+    );
+
+    if (response.statusCode != 200) {
+      throw Exception("Error al registrar venta");
+    }
+  }
 }

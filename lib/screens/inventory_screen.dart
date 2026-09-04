@@ -26,6 +26,21 @@ class _InventoryScreenState extends State<InventoryScreen> {
     });
   }
 
+  Future<void> restarProducto(String id) async {
+    try {
+      await ApiService.restarStock(id);
+      recargarInventario();
+
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text("Se restó 1 unidad")));
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("No se pudo restar el producto")),
+      );
+    }
+  }
+
   Color obtenerColor(int stock) {
     if (stock == 0) return Colors.black54;
     if (stock == 1) return Colors.red;
@@ -84,9 +99,9 @@ class _InventoryScreenState extends State<InventoryScreen> {
         await ApiService.eliminarProducto(id);
         recargarInventario();
 
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Producto eliminado")),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text("Producto eliminado")));
       } catch (e) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text("Error al eliminar producto")),
@@ -158,14 +173,28 @@ class _InventoryScreenState extends State<InventoryScreen> {
                         ],
                       ),
                     ),
-                    IconButton(
-                      onPressed: id.isEmpty
-                          ? null
-                          : () => confirmarEliminar(id, nombre),
-                      icon: const Icon(
-                        Icons.delete,
-                        color: AppColors.dorado,
-                      ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          onPressed: id.isEmpty || stock <= 0
+                              ? null
+                              : () => restarProducto(id),
+                          icon: Icon(
+                            Icons.remove_circle_outline,
+                            color: stock > 0 ? AppColors.dorado : Colors.grey,
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: id.isEmpty
+                              ? null
+                              : () => confirmarEliminar(id, nombre),
+                          icon: const Icon(
+                            Icons.delete,
+                            color: AppColors.dorado,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
